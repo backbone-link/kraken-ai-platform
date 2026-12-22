@@ -18,10 +18,10 @@ import {
   Globe,
   RefreshCw,
   ArrowUpCircle,
-  Github,
   Shield,
   Plug,
 } from "lucide-react";
+import { Github } from "@/components/github-icon";
 import {
   integrations,
   pluginMarketplaces,

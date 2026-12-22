@@ -11,9 +11,9 @@ import {
   Terminal,
   ArrowUpCircle,
   RefreshCw,
-  Github,
   Search,
 } from "lucide-react";
+import { Github } from "@/components/github-icon";
 import {
   agents,
   agentConfigs,

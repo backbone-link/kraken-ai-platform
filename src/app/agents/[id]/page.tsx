@@ -9,10 +9,10 @@ import {
   MarkerType,
   getSmoothStepPath,
   addEdge,
-  applyNodeChanges,
+  NodeChangeset,
   type Node,
   type Edge,
-  type NodeChange,
+  type OnNodesChange,
   type NodeProps,
   type EdgeProps,
   type Connection,
@@ -1064,7 +1064,8 @@ const AgentDetailPage = () => {
     return { ...defaults, ...nodeConfigs };
   }, [flow, agent.id, nodeConfigs]);
 
-  const onNodesChange = useCallback((changes: NodeChange[]) => {
+  const onNodesChange = useCallback<OnNodesChange>((changeset) => {
+    const changes = changeset.toArray();
     setNodeDimensions((prev) => {
       let next = prev;
       for (const change of changes) {
@@ -1085,9 +1086,9 @@ const AgentDetailPage = () => {
     setAddedNodes((prev) => {
       if (prev.length === 0) return prev;
       const addedIds = new Set(prev.map((n) => n.id));
-      const relevant = changes.filter((c) => "id" in c && addedIds.has(c.id));
+      const relevant = changes.filter((c) => addedIds.has(c.id));
       if (relevant.length === 0) return prev;
-      return applyNodeChanges(relevant, prev) as Node[];
+      return new NodeChangeset(relevant).applyTo(prev);
     });
   }, []);
 
@@ -1347,10 +1348,10 @@ const AgentDetailPage = () => {
               onPaneClick={onPaneClick}
               nodeTypes={nodeTypes}
               edgeTypes={edgeTypes}
-              colorMode="dark"
+              forceColorMode="dark"
               onInit={onInit}
               fitView
-              fitViewOptions={{ padding: 0.3 }}
+              fitViewOptions={{ padding: "11.5%" }}
               proOptions={{ hideAttribution: true }}
               nodesDraggable={false}
               nodesConnectable={true}
